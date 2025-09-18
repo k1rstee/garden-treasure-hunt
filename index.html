@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Garden Treasure Hunt</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f0fff0;
+text-align: center;
+padding: 30px;
+}
+.clue {
+display: none;
+margin: 20px 0;
+}
+input {
+padding: 8px;
+font-size: 16px;
+}
+button {
+padding: 8px 14px;
+font-size: 16px;
+cursor: pointer;
+}
+#videoMessage {
+display: none;
+margin-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌱 Garden Treasure Hunt 🌻</h1>
+<p>Answer the garden riddles to unlock a secret message!</p>
+
+<!-- Clue 1 -->
+<div id="clue1" class="clue" style="display:block;">
+<p>I grow tall and follow the sun. What am I?</p>
+<input type="text" id="answer1">
+<button onclick="checkAnswer(1, 'sunflower')">Submit</button>
+<p id="feedback1"></p>
+</div>
+
+<!-- Clue 2 -->
+<div id="clue2" class="clue">
+<p>I’m green, crunchy, and rabbits love me. What am I?</p>
+<input type="text" id="answer2">
+<button onclick="checkAnswer(2, 'lettuce')">Submit</button>
+<p id="feedback2"></p>
+</div>
+
+<!-- Clue 3 -->
+<div id="clue3" class="clue">
+<p>I start as a seed, sleep underground, then bloom into many colors. What am I?</p>
+<input type="text" id="answer3">
+<button onclick="checkAnswer(3, 'flower')">Submit</button>
+<p id="feedback3"></p>
+</div>
+
+<!-- Final Video -->
+<div id="videoMessage">
+<h2>🎉 Congratulations! You found the treasure! 🎉</h2>
+<video width="400" controls>
+<source src="your-video.mp4" type="video/mp4">
+Or watch here: <a href="https://youtu.be/YOUR_VIDEO_LINK" target="_blank">Click to Watch</a>
+</video>
+</div>
+
+<script>
+function checkAnswer(num, correct) {
+const input = document.getElementById("answer" + num).value.trim().toLowerCase();
+const feedback = document.getElementById("feedback" + num);
+
+if (input === correct) {
+feedback.textContent = "✅ Correct!";
+document.getElementById("clue" + num).style.display = "none";
+
+if (num < 3) {
+document.getElementById("clue" + (num + 1)).style.display = "block";
+} else {
+document.getElementById("videoMessage").style.display = "block";
+}
+} else {
+feedback.textContent = "❌ Try again!";
+}
+}
+</script>
+
+</body>
+</html>
